@@ -12,7 +12,7 @@ module.exports = function (eleventyConfig) {
 	// default date format
 	eleventyConfig.addGlobalData("date", "Last Modified");
 
-	// girl i am tired
+	// {{ name of vg folder | gamepics }}/name-of-file.png
 	eleventyConfig.addFilter("gamepics", (dir) => {
 		return "/_files/pages/vgs/games/" + dir + "/";
 	});
@@ -34,7 +34,7 @@ module.exports = function (eleventyConfig) {
 		return newstring;
 	});
 
-	// custom page.date ----- {{ page.date | shortDate }}
+	// short date ----- {{ page.date | shortDate }}
 	// example: 01.may.26
 	eleventyConfig.addFilter("shortDate", (dateObj) => {
 		let dateString = DateTime.fromJSDate(dateObj)
@@ -43,7 +43,7 @@ module.exports = function (eleventyConfig) {
 		return dateString.toLowerCase();
 	});
 
-	// custom page.date ----- {{ page.date | ISODate }}
+	// ISO date ----- {{ page.date | ISODate }}
 	// example: 260501
 	eleventyConfig.addFilter("ISODate", (dateObj) => {
 		let dateString = DateTime.fromJSDate(dateObj)
@@ -137,13 +137,6 @@ module.exports = function (eleventyConfig) {
 		});
 		// returns an array from the tags collected
 		return Array.from(tagSet);
-	});
-
-	eleventyConfig.addPreprocessor("drafts", "njk,md,liquid", (data, content) => {
-		if (data.draft) {
-			// Ignore this file.
-			return false;
-		}
 	});
 
 	return {
