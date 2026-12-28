@@ -1,0 +1,8 @@
+---
+title: mail stamps
+tags: ["subpage"]
+layout: collection/mail-stamps.html
+---
+{% for stamp in mail-stamps reversed %}
+<img class="pic" src="/_files/pages/collection/mail-stamps/imgs/{{ stamp }}" alt="{{ stamp }}" loading="lazy">
+{% endfor %}

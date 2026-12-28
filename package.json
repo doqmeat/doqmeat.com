@@ -5,7 +5,9 @@
     "delete": "rm -rf ../nekoweb-git/doqmeat.com",
     "build": "npx @11ty/eleventy",
     "search": "npx pagefind --site ../_site --glob '../_site/notebook/**/*.html'",
-    "incr": "npx @11ty/eleventy --serve --incremental"
+    "incr": "npx @11ty/eleventy --serve --incremental",
+    "serve": "npx @11ty/eleventy --serve",
+    "logs": "npx @11ty/eleventy --dryrun"
   },
   "type": "commonjs",
   "devDependencies": {

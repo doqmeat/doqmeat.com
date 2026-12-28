@@ -8,42 +8,22 @@ tags: ["subpage"]
   <button onclick="toggleclick('notes')" class="x hide">x</button>
   <p>silly notes i write that might get updated with time.</p>
   <ol>
-    <li onclick="toggleNote('note-1')">things i'm frequently saying "there's nothing better in life than..." in my head</li>
-    <li onclick="toggleNote('note-2')">web nitpicks</li>
+    {% for note in collections.microblogNotes %}
+    <li onclick="toggleNote('note-{{ forloop.index }}')">{{ note.data.title }}</li>
+    {% endfor %}
   </ol>
 </div>
 
 <div id="notepad" class="draggable">
-  <small></small>
+  <small class="name"></small>
   <button onclick="toggleclick('notepad')" class="x">x</button>
-  <div id="note-1" class="notes">
-    <h3>things i'm frequently saying "there's nothing better in life than..." in my head</h3>
-    <ul>
-      <li>seeing your fridge full of food</li>
-      <li>butter toast</li>
-      <li>a nice cup of hot chocolate</li>
-      <li>being kissed</li>
-      <li>eating breakfast</li>
-      <li>taking a nap alongside your cat</li>
-      <li>a nice hot bath</li>
-      <li>when people's faces light up when they see you</li>
-    </ul>
-    <small>last updated on <b>17.jan.26</b></small>
+  {% for note in collections.microblogNotes %}
+  <div id="note-{{ forloop.index }}" class="notes">
+    <h3>{{ note.data.title }}</h3>
+    {{ note.content }}
+    <small>last updated on <b>{{ note.date | shortDate }}</b></small>
   </div>
-  <div id="note-2" class="notes">
-    <h3>web nitpicks</h3>
-    <p>very much inspired by april's <a href="https://tilde.club/~april/files/docs/nitpicks/">neopicks</a> i also have my nitpicks</p>
-    <ul>
-      <li>unoptimized, laggy pages that feel like laptop will blow up in 5 second if i don't close the tab
-        <h4>remedies:</h4>
-        <ol>
-          <li>compress your images. pretty please.</li>
-          <li>check those css <code>filter</code> properties because i know those take a toll on the browser if you have a lot of them.</li>
-        </ol>
-      </li>
-    </ul>
-    <small>last updated on <b>27.jul.26</b></small>
-  </div>
+  {% endfor %}
 </div>
 
 <div id="info" class="bubble">

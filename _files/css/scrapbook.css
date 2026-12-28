@@ -47,6 +47,12 @@ li.music {
 	list-style-image: url("/_files/assets/pix/mp3.gif");
 }
 
+#top {
+	position: fixed;
+	bottom: 10px;
+	right: 15px;
+}
+
 @media screen and (max-width: 700px) {
 	.pic {
 		width: 100%;

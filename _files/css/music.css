@@ -8,7 +8,17 @@ img#cd-player-img {
 	margin-right: 15px;
 }
 
-/* is he listening widget */
+#is-he-listening {
+	display: flex;
+	* {
+		margin: 10px;
+	}
+	img {
+		max-width: 200px;
+	}
+}
+
+/* is he listening widget
 div#is-he-listening {
 	max-width: 500px;
 	display: block;
@@ -34,7 +44,7 @@ div#is-he-listening {
 		border: 0px;
 		border-radius: 2px;
 	}
-}
+} */
 
 #lastfm-content {
 	max-width: 500px;

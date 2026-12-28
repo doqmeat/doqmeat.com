@@ -25,8 +25,8 @@
 {% unless forloop.last %}
 <hr>{% endunless %}
 {% endfor %}
-<script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
-<script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+<div id="top"><a href="#">top ⤴︎</a></div>
+{% include "_mansory.html" %}
 <script>
   const grid = document.querySelectorAll('.grid');
   grid.forEach(gridDisplay => {

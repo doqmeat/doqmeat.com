@@ -1,6 +1,13 @@
 const { DateTime } = require("luxon");
+const path = require("node:path");
+const fs = require("node:fs");
 
 module.exports = function (eleventyConfig) {
+	//  debugging collections
+	eleventyConfig.addFilter("keys", function (obj) {
+		console.log(Object.keys(obj).join(", "));
+	});
+
 	// eleventyConfig.setServerPassthroughCopyBehavior("copy");
 
 	eleventyConfig.addPassthroughCopy("_files");
@@ -12,19 +19,23 @@ module.exports = function (eleventyConfig) {
 	// default date format
 	eleventyConfig.addGlobalData("date", "Last Modified");
 
-	// {{ name of vg folder | gamepics }}/name-of-file.png
+	// ~~~~~ filters galore ~~~~
+
+	// returns the full file path of a vg folder (im getting too lazy writing the whole thing in the html)
+	// example: {{ name of vg folder | gamepics }}/name-of-file.png
 	eleventyConfig.addFilter("gamepics", (dir) => {
 		return "/_files/pages/vgs/games/" + dir + "/";
 	});
 
-	// unslug a string {{ string-yup | unSlugify }}
+	// unslug a string
+	// example: {{ string-yup | unSlugify }}
 	// output: "string yup"
 	eleventyConfig.addFilter("unSlugify", (str) => {
 		const regexPattern = /[-_]/g;
 		return str.replace(regexPattern, " ");
 	});
 
-	// converts a string into multicolor
+	// converts a string into a multicolor string!
 	eleventyConfig.addFilter("multicolor", (str) => {
 		const colors = ["#78b07e", "#c9aa55", "#7092b8", "#c7959b", "#9778aa"];
 		let newstring = "";
@@ -34,8 +45,9 @@ module.exports = function (eleventyConfig) {
 		return newstring;
 	});
 
-	// short date ----- {{ page.date | shortDate }}
-	// example: 01.may.26
+	// short date
+	// example: {{ page.date | shortDate }}
+	// output: 01.may.26
 	eleventyConfig.addFilter("shortDate", (dateObj) => {
 		let dateString = DateTime.fromJSDate(dateObj)
 			.setZone("utc")
@@ -43,7 +55,8 @@ module.exports = function (eleventyConfig) {
 		return dateString.toLowerCase();
 	});
 
-	// ISO date ----- {{ page.date | ISODate }}
+	// ISO date
+	// use: {{ page.date | ISODate }}
 	// example: 260501
 	eleventyConfig.addFilter("ISODate", (dateObj) => {
 		let dateString = DateTime.fromJSDate(dateObj)
@@ -51,6 +64,22 @@ module.exports = function (eleventyConfig) {
 			.toFormat("yyMMdd");
 		return dateString;
 	});
+
+	// file size of current page
+	// use: {% fileSize %}
+	eleventyConfig.addShortcode("fileSize", function () {
+		console.log(this.page.inputPath);
+		let fileStats = fs.statSync(this.page.inputPath);
+		let units = ["B", "KB", "MB", "GB"];
+		let counter = 0;
+		let currentSize = fileStats.size;
+		while (currentSize > 1024) {
+			currentSize = currentSize / 1024;
+			counter++;
+		}
+		return currentSize.toFixed(2) + " " + units[counter];
+	});
+	// ~~~~~~ collections / arrays
 
 	// gamelog but ordered by published date
 	eleventyConfig.addCollection("gamelogPublishedDate", (collectionApi) => {
@@ -80,7 +109,7 @@ module.exports = function (eleventyConfig) {
 		return gamelogs;
 	});
 
-	// subpages but ordered by file name
+	// subpages of the website but ordered by file name
 	eleventyConfig.addCollection("sitemapPages", (collectionApi) => {
 		let pages = collectionApi.getFilteredByTags("subpage").sort((a, b) => {
 			let file1 = a.page.fileSlug;

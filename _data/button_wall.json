@@ -1371,6 +1371,12 @@
     "desc": "snail - love the feel of this so much",
     "link": "https://cerealsnail.com",
     "img": "cerealsnail.gif",
-    "name": "snail"
+    "name": "cerealsnail"
   },
+  {
+    "desc": "ruby - awesome web design and essays",
+    "link": "https://rmv.fyi",
+    "img": "rmv.fyi.jpg",
+    "name": "rmv.fyi"
+  }
 ]

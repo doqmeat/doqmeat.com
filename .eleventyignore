@@ -5,10 +5,13 @@ scrapbook/page-template.html
 
 vgs/games/infinity-nikki/test/
 
-journal/logs/260818.html
-_rss-updates/pending.html
+
+photobook/
+
 
 node_modules/
 package-lock.json
 package.json
-README/md
+README.md
+.vscode/
+.obsidian/

@@ -1,0 +1,52 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+  <!-- 
+coded with love by des
+ -->
+  <title>{{ title }}</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="/_files/assets/pix/msg.gif">
+  <link href="/_files/pages/collection/mail-stamps/mail.css" rel="stylesheet" type="text/css" media="all">
+</head>
+
+<body>
+
+  <div id="sticker1"><img src="/_files/assets/deco/stamps.png" width="200px;"></div>
+
+  <div id="wrapper">
+    <a title="internet stamps collection" class="img" href="/collection/internet-graphics#1" target="_blank"><img src="/_files/pages/collection/internet-graphics/imgs/stamp.gif" style="margin-top:10px;float:right;"></a>
+    <h1>{{ title }}</h1>
+    <p>stamps i've gathered from my USPS adventures and <a title="postcrossing account" href="https://www.postcrossing.com/user/doqmeat" target="_blank">postcard</a> activities. i don't go out of my way to collect stamps but i still love seeing all the ones that have crossed paths with me <img src="/_files/assets/pix/cat-tail.gif"></p>
+    <p>if you'd like to exchange postcards with me feel free to send me an <a href="mailto:{{ siteInfo.email }}" target="_blank">email</a>!</p>
+    <div id="container">
+      {{ content }}
+    </div>
+  </div>
+
+  <footer>
+    <b>last updated on: {{ page.date | shortDate }}</b>
+    <br>
+    <b>credit:</b> bg img by <a rel="nofollow" href="https://www.pexels.com/photo/brown-wooden-gate-and-green-leafed-tree-63743/" target="_blank">donald tong on pexels</a> / <a href="/resources/fonts.html">fonts</a> used: simple, garden script / <a href="https://masonry.desandro.com/" target="_blank">mandory.js</a>
+    <br>
+    <a href="#">top</a> / <a href="/">home</a> / <a href="/sitemap">sitemap</a>
+  </footer>
+
+  <div id="home">
+    <a title="go back home" href="/" class="img"><img src="/_files/assets/deco/love-letter.gif"></a>
+  </div>
+  {% include "_tooltip.html" %}
+  {% include "_mansory.html" %}
+  <script>
+    var msnry = new Masonry('#container', {
+      fitWidth: true,
+      columnWidth: '.pic',
+      gutter: 15,
+      itemSelector: '.pic'
+    });
+  </script>
+</body>
+
+</html>
