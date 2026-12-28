@@ -15,10 +15,10 @@ tags: ["subpage"]
 </div>
 
 <div id="notepad" class="draggable">
-  <small class="name"></small>
   <button onclick="toggleclick('notepad')" class="x">x</button>
   {% for note in collections.microblogNotes %}
   <div id="note-{{ forloop.index }}" class="notes">
+    <small><a href="{{note.url}}">note-{{ forloop.index }}.txt</a></small>
     <h3>{{ note.data.title }}</h3>
     {{ note.content }}
     <small>last updated on <b>{{ note.date | shortDate }}</b></small>

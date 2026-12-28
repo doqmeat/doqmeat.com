@@ -1,0 +1,14 @@
+@import url(../../css/style.css);
+
+body {
+	font-family: mononoki, consolas, arial;
+	margin: 20px;
+	color: black;
+	font-size: 14px;
+	word-break: keep-all;
+}
+
+a {
+	color: hsla(212, 46%, 52%, 1);
+	cursor: help;
+}

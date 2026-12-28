@@ -30,8 +30,6 @@ function toggleclick(window) {
 }
 
 function toggleNote(noteName) {
-	let fileName = document.querySelector("#notepad small.name");
-	fileName.innerText = noteName + ".txt";
 	let notepad = document.getElementById("notepad");
 	notepad.style.display = "block"; // opens notepad div
 	let selectedNote = document.getElementById(noteName);
