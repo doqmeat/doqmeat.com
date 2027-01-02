@@ -8,14 +8,11 @@ module.exports = function () {
 	);
 
 	try {
-		// Read all files in the directory
+		// read all the imgs
 		const files = fs.readdirSync(imageDir);
-
-		// Filter out non-image files (keeping only common formats)
-		const imageExtensions = /\.(png|jpg|jpeg|webp|gif|svg)$/i;
-		return files.filter((file) => imageExtensions.test(file));
+		return files;
 	} catch (error) {
-		console.error("Could not read image directory:", error);
+		console.error("Could not read image directory for mail stamps:", error);
 		return [];
 	}
 };
